@@ -1,11 +1,25 @@
-﻿using Milimoe.OneBot.Framework.Interface;
+﻿using System.Text.Json.Serialization;
+using Milimoe.OneBot.Framework.Interface;
 
 namespace Milimoe.OneBot.Model.Data
 {
-    public class MarkdownData(string data) : IData
+    public class MarkdownData(string content) : IData
     {
-        public string data { get; set; } = data;
+        /// <summary>
+        /// Markdown 内容（LuckylilliaBot / OneBot 11 MarkdownSegment 字段名为 content）。
+        /// </summary>
+        public string content { get; set; } = content;
 
-        public override string ToString() => data != "" ? $"[Markdown: {(data.Length > 80 ? data[..80] : data)}]" : "";
+        /// <summary>
+        /// 旧版本字段名兼容。
+        /// </summary>
+        [JsonIgnore]
+        public string data
+        {
+            get => content;
+            set => content = value;
+        }
+
+        public override string ToString() => content != "" ? $"[Markdown: {(content.Length > 80 ? content[..80] : content)}]" : "";
     }
 }

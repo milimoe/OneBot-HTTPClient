@@ -17,10 +17,22 @@ namespace Milimoe.OneBot.Framework
         public static void GetSettings()
         {
             HTTPHelper.CheckExistsINI();
-            Address = INIHelper.ReadINI("Post", "address", "config.ini");
-            Port = INIHelper.ReadINI("Post", "port", "config.ini");
-            Enable_SSL = Convert.ToBoolean(INIHelper.ReadINI("Post", "ssl", "config.ini").ToLower());
-            Token = INIHelper.ReadINI("Post", "token", "config.ini").ToLower();
+            Address = INIHelper.ReadINI("Post", "address", "config.ini").Trim();
+            Port = INIHelper.ReadINI("Post", "port", "config.ini").Trim();
+            Enable_SSL = Convert.ToBoolean(INIHelper.ReadINI("Post", "ssl", "config.ini").Trim().ToLower());
+            // Token 区分大小写，不能 ToLower()
+            Token = INIHelper.ReadINI("Post", "token", "config.ini").Trim();
+        }
+
+        private static string GetBaseAddress(string post_type)
+        {
+            string scheme = Enable_SSL ? "https://" : "http://";
+            return scheme + Address + ":" + Port + "/" + post_type;
+        }
+
+        private static void AddAuthorizationHeader(HttpClient client)
+        {
+            if (Token.Trim() != "") client.DefaultRequestHeaders.TryAddWithoutValidation("Authorization", "Bearer " + Token);
         }
 
         public static async Task<HttpResponseMessage> Post(string post_type, IContent content, string referrer = "", bool reget_settings = false)
@@ -33,9 +45,9 @@ namespace Milimoe.OneBot.Framework
 
             HttpClient client = new()
             {
-                BaseAddress = new Uri(Enable_SSL ? "https://" : "http://" + Address + ":" + Port + "/" + post_type)
+                BaseAddress = new Uri(GetBaseAddress(post_type))
             };
-            client.DefaultRequestHeaders.Add("Authorization", "Bearer " + Token);
+            AddAuthorizationHeader(client);
             if (referrer.Trim() != "") client.DefaultRequestHeaders.Referrer = new Uri(referrer);
 
             string json = HTTPHelper.GetJsonString(post_type, content);
@@ -56,9 +68,9 @@ namespace Milimoe.OneBot.Framework
 
             HttpClient client = new()
             {
-                BaseAddress = new Uri(Enable_SSL ? "https://" : "http://" + Address + ":" + Port + "/" + post_type)
+                BaseAddress = new Uri(GetBaseAddress(post_type))
             };
-            client.DefaultRequestHeaders.Add("Authorization", "Bearer " + Token);
+            AddAuthorizationHeader(client);
             if (referrer.Trim() != "") client.DefaultRequestHeaders.Referrer = new Uri(referrer);
 
             List<Task<HttpResponseMessage>> tasks = [];

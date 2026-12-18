@@ -80,6 +80,7 @@ namespace Milimoe.OneBot.Framework.Utility
                 SupportedAPI.set_group_name => JsonTools.GetString((SetGroupNameContent)content),
                 SupportedAPI.send_private_msg => JsonTools.GetString((FriendMessageContent)content),
                 SupportedAPI.send_group_msg => JsonTools.GetString((GroupMessageContent)content),
+                SupportedAPI.get_group_list => content is GetGroupListContent group_list ? JsonTools.GetString(group_list) : "{\"no_cache\":false}",
                 SupportedAPI.get_group_info => JsonTools.GetString((GetGroupInfoContent)content),
                 SupportedAPI.get_group_member_info => JsonTools.GetString((GetGroupMemberInfoContent)content),
                 SupportedAPI.get_group_member_list => JsonTools.GetString((GetGroupMemberListContent)content),

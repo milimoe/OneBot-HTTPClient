@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Milimoe.FunGame.Core.Library.Common.Architecture;
+using Milimoe.OneBot.Framework.Utility;
 using Milimoe.OneBot.Model.Other;
 
 namespace Milimoe.OneBot.Framework.JsonConverter
@@ -16,13 +17,16 @@ namespace Milimoe.OneBot.Framework.JsonConverter
             switch (propertyName)
             {
                 case "id":
-                    result.id = reader.GetInt64();
+                    result.id = JsonReadUtility.ReadInt64(ref reader);
                     break;
                 case "name":
-                    result.name = reader.GetString() ?? "";
+                    result.name = JsonReadUtility.ReadString(ref reader);
                     break;
                 case "flag":
-                    result.flag = reader.GetString() ?? "";
+                    result.flag = JsonReadUtility.ReadString(ref reader);
+                    break;
+                default:
+                    reader.Skip();
                     break;
             }
         }

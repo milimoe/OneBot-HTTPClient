@@ -2,11 +2,10 @@
 
 namespace Milimoe.OneBot.Model.Data
 {
-    public class PokeData(string type, string id, string name) : IData
+    public class PokeData(string qq = "", string id = "") : IData
     {
-        public string type { get; set; } = type;
+        public string qq { get; set; } = qq;
         public string id { get; set; } = id;
-        public string name { get; set; } = name;
 
         public override string ToString() => "[戳一戳]";
     }

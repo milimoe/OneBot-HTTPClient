@@ -6,7 +6,7 @@ namespace Milimoe.OneBot.Model.Message
 {
     public class ReplyMessage : BaseMessage
     {
-        public override string type { get; } = "Reply";
+        public override string type { get; } = "reply";
         public new ReplyData data { get; set; }
 
         public ReplyMessage(string id)

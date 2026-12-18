@@ -29,7 +29,7 @@ namespace Milimoe.OneBot.Framework
                 throw new ArgumentException("无效的服务器地址和端口号。");
             }
 
-            listener.Prefixes.Add(enable_ssl ? "https://" : "http://" + address + ":" + port + "/");
+            listener.Prefixes.Add((enable_ssl ? "https://" : "http://") + address.Trim() + ":" + port.Trim() + "/");
             listener.Start();
         }
 
@@ -69,19 +69,25 @@ namespace Milimoe.OneBot.Framework
                 TXTHelper.AppendErrorLog(e.ToString());
             }
 
-            // 处理快速操作
-            string json = "{}";
-            if (group_quick_reply != null || friend_quick_reply != null)
+            // 处理快速操作：没有快速操作时返回 204 空响应（LuckylilliaBot HTTP 上报仅接收的约定）
+            HttpListenerResponse response = ctx.Response;
+            if (group_quick_reply == null && friend_quick_reply == null)
             {
-                json = group_quick_reply != null ? JsonTools.GetString(group_quick_reply) : (friend_quick_reply != null ? JsonTools.GetString(friend_quick_reply) : "");
+                ctx.Response.StatusCode = 204;
+                response.ContentLength64 = 0;
+                response.OutputStream.Close();
+                return;
             }
+
+            string json = group_quick_reply != null ? JsonTools.GetString(group_quick_reply) : JsonTools.GetString(friend_quick_reply!);
 
             // 回复HTTP请求
             byte[] buffer = Encoding.UTF8.GetBytes(json);
-            HttpListenerResponse response = ctx.Response;
+            response.StatusCode = 200;
             response.ContentType = "application/json";
             response.ContentLength64 = buffer.Length;
             response.OutputStream.Write(buffer);
+            response.OutputStream.Close();
         }
 
         public delegate Task<GroupMsgEventQuickReply?> GroupMessageListeningTask(GroupMessageEvent event_group);

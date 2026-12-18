@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Milimoe.FunGame.Core.Library.Common.Architecture;
+using Milimoe.OneBot.Framework.Utility;
 using Milimoe.OneBot.Model.Other;
 
 namespace Milimoe.OneBot.Framework.JsonConverter
@@ -16,31 +17,37 @@ namespace Milimoe.OneBot.Framework.JsonConverter
             switch (propertyName)
             {
                 case "user_id":
-                    result.user_id = reader.GetInt64();
+                    result.user_id = JsonReadUtility.ReadInt64(ref reader);
                     break;
                 case "nickname":
-                    result.nickname = reader.GetString() ?? "";
+                    result.nickname = JsonReadUtility.ReadString(ref reader);
                     break;
                 case "card":
-                    result.card = reader.GetString() ?? "";
+                    result.card = JsonReadUtility.ReadString(ref reader);
                     break;
                 case "sex":
-                    result.sex = reader.GetString() ?? "";
+                    result.sex = JsonReadUtility.ReadString(ref reader);
                     break;
                 case "age":
-                    result.age = reader.GetInt32();
+                    result.age = JsonReadUtility.ReadInt32(ref reader);
                     break;
                 case "area":
-                    result.area = reader.GetString() ?? "";
+                    result.area = JsonReadUtility.ReadString(ref reader);
                     break;
                 case "level":
-                    result.level = reader.GetString() ?? "";
+                    result.level = JsonReadUtility.ReadString(ref reader);
                     break;
                 case "role":
-                    result.role = reader.GetString() ?? "";
+                    result.role = JsonReadUtility.ReadString(ref reader);
                     break;
                 case "title":
-                    result.title = reader.GetString() ?? "";
+                    result.title = JsonReadUtility.ReadString(ref reader);
+                    break;
+                case "group_id":
+                    result.group_id = JsonReadUtility.ReadInt64(ref reader);
+                    break;
+                default:
+                    reader.Skip();
                     break;
             }
         }
@@ -57,6 +64,7 @@ namespace Milimoe.OneBot.Framework.JsonConverter
             writer.WriteString("level", value.level);
             writer.WriteString("role", value.role);
             writer.WriteString("title", value.title);
+            writer.WriteNumber("group_id", value.group_id);
             writer.WriteEndObject();
         }
     }

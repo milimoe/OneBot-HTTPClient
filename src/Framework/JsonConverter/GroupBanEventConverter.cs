@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Milimoe.FunGame.Core.Library.Common.Architecture;
+using Milimoe.OneBot.Framework.Utility;
 using Milimoe.OneBot.Model.Event;
 
 namespace Milimoe.OneBot.Framework.JsonConverter
@@ -16,32 +17,35 @@ namespace Milimoe.OneBot.Framework.JsonConverter
             switch (propertyName)
             {
                 case "time":
-                    result.time = reader.GetInt64();
+                    result.time = JsonReadUtility.ReadInt64(ref reader);
                     break;
                 case "self_id":
-                    result.self_id = reader.GetInt64();
+                    result.self_id = JsonReadUtility.ReadInt64(ref reader);
                     break;
                 case "post_type":
-                    result.post_type = reader.GetString() ?? "";
+                    result.post_type = JsonReadUtility.ReadString(ref reader);
                     break;
                 case "notice_type":
-                    result.notice_type = reader.GetString() ?? "";
+                    result.notice_type = JsonReadUtility.ReadString(ref reader);
                     result.post_sub_type = result.notice_type;
                     break;
                 case "sub_type":
-                    result.sub_type = reader.GetString() ?? "";
+                    result.sub_type = JsonReadUtility.ReadString(ref reader);
                     break;
                 case "group_id":
-                    result.group_id = reader.GetInt64();
+                    result.group_id = JsonReadUtility.ReadInt64(ref reader);
                     break;
                 case "operator_id":
-                    result.operator_id = reader.GetInt64();
+                    result.operator_id = JsonReadUtility.ReadInt64(ref reader);
                     break;
                 case "user_id":
-                    result.user_id = reader.GetInt64();
+                    result.user_id = JsonReadUtility.ReadInt64(ref reader);
                     break;
                 case "duration":
-                    result.duration = reader.GetInt32();
+                    result.duration = JsonReadUtility.ReadInt64(ref reader);
+                    break;
+                default:
+                    reader.Skip();
                     break;
             }
         }

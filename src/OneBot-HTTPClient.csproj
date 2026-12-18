@@ -26,7 +26,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\FunGame.Core\FunGame.Core.csproj" />
+    <ProjectReference Include="..\..\FunGame.Legacy\FunGame.Core\FunGame.Core.csproj" />
   </ItemGroup>
 
 </Project>

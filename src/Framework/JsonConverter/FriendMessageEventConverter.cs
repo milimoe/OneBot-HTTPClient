@@ -1,8 +1,7 @@
 using System.Text.Json;
 using Milimoe.FunGame.Core.Library.Common.Architecture;
-using Milimoe.OneBot.Framework.Interface;
+using Milimoe.OneBot.Framework.Utility;
 using Milimoe.OneBot.Model.Event;
-using Milimoe.OneBot.Model.Message;
 using Milimoe.OneBot.Model.Other;
 
 namespace Milimoe.OneBot.Framework.JsonConverter
@@ -19,50 +18,59 @@ namespace Milimoe.OneBot.Framework.JsonConverter
             switch (propertyName)
             {
                 case "time":
-                    result.time = reader.GetInt64();
+                    result.time = JsonReadUtility.ReadInt64(ref reader);
                     break;
                 case "self_id":
-                    result.self_id = reader.GetInt64();
+                    result.self_id = JsonReadUtility.ReadInt64(ref reader);
                     break;
                 case "post_type":
-                    result.post_type = reader.GetString() ?? "";
+                    result.post_type = JsonReadUtility.ReadString(ref reader);
                     break;
                 case "message_type":
-                    result.message_type = reader.GetString() ?? "";
+                    result.message_type = JsonReadUtility.ReadString(ref reader);
                     result.post_sub_type = result.message_type;
                     break;
                 case "sub_type":
-                    result.sub_type = reader.GetString() ?? "";
+                    result.sub_type = JsonReadUtility.ReadString(ref reader);
                     break;
                 case "message_id":
-                    result.message_id = reader.GetInt64();
+                    result.message_id = JsonReadUtility.ReadInt64(ref reader);
+                    break;
+                case "message_seq":
+                    result.message_seq = JsonReadUtility.ReadInt64(ref reader);
+                    break;
+                case "real_id":
+                    result.real_id = JsonReadUtility.ReadInt64(ref reader);
+                    break;
+                case "group_id":
+                    result.group_id = JsonReadUtility.ReadInt64(ref reader);
                     break;
                 case "user_id":
-                    result.user_id = reader.GetInt64();
+                    result.user_id = JsonReadUtility.ReadInt64(ref reader);
                     break;
                 case "message":
-                    using (JsonDocument doc = JsonDocument.ParseValue(ref reader))
-                    {
-                        JsonElement je = doc.RootElement.Clone();
-                        string json = je.GetRawText();
-                        List<IMessage> messages = JsonSerializer.Deserialize<List<IMessage>>(json, options) ?? [new TextMessage("")];
-                        result.message = messages;
-                    }
+                    result.message = MessageParser.Read(ref reader, options);
+                    break;
+                case "message_format":
+                    result.message_format = JsonReadUtility.ReadString(ref reader);
                     break;
                 case "raw_message":
-                    result.raw_message = reader.GetString() ?? "";
+                    result.raw_message = JsonReadUtility.ReadString(ref reader);
                     break;
                 case "font":
-                    result.font = reader.GetInt32();
+                    result.font = JsonReadUtility.ReadInt32(ref reader);
                     break;
                 case "sender":
-                    using (JsonDocument doc = JsonDocument.ParseValue(ref reader))
-                    {
-                        JsonElement je = doc.RootElement.Clone();
-                        string json = je.GetRawText();
-                        Sender sender = JsonSerializer.Deserialize<Sender>(json, options) ?? new();
-                        result.sender = sender;
-                    }
+                    result.sender = JsonSerializer.Deserialize<Sender>(ref reader, options) ?? new();
+                    break;
+                case "target_id":
+                    result.target_id = JsonReadUtility.ReadInt64(ref reader);
+                    break;
+                case "temp_source":
+                    result.temp_source = JsonReadUtility.ReadInt64(ref reader);
+                    break;
+                default:
+                    reader.Skip();
                     break;
             }
         }
@@ -73,15 +81,22 @@ namespace Milimoe.OneBot.Framework.JsonConverter
             writer.WriteNumber("time", value.time);
             writer.WriteNumber("self_id", value.self_id);
             writer.WriteString("post_type", value.post_type);
+            writer.WriteString("message_type", value.message_type);
             writer.WriteString("sub_type", value.sub_type);
             writer.WriteNumber("message_id", value.message_id);
+            writer.WriteNumber("message_seq", value.message_seq);
+            writer.WriteNumber("real_id", value.real_id);
+            writer.WriteNumber("group_id", value.group_id);
             writer.WriteNumber("user_id", value.user_id);
             writer.WritePropertyName("message");
             JsonSerializer.Serialize(writer, value.message, options);
+            writer.WriteString("message_format", value.message_format);
             writer.WriteString("raw_message", value.raw_message);
             writer.WriteNumber("font", value.font);
             writer.WritePropertyName("sender");
             JsonSerializer.Serialize(writer, value.sender, options);
+            writer.WriteNumber("target_id", value.target_id);
+            writer.WriteNumber("temp_source", value.temp_source);
             writer.WriteEndObject();
         }
     }

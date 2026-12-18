@@ -9,9 +9,9 @@ namespace Milimoe.OneBot.Model.Message
         public override string type { get; } = "markdown";
         public new MarkdownData data { get; set; }
 
-        public MarkdownMessage(string md)
+        public MarkdownMessage(string content)
         {
-            data = new MarkdownData(md);
+            data = new MarkdownData(content);
             base.data = data;
         }
 

@@ -9,9 +9,9 @@ namespace Milimoe.OneBot.Model.Message
         public override string type { get; } = "at";
         public new AtData data { get; set; }
 
-        public AtMessage(string mention, string qq)
+        public AtMessage(string qq, string name = "")
         {
-            data = new AtData(mention, qq);
+            data = new AtData(qq, name);
             base.data = data;
         }
 
